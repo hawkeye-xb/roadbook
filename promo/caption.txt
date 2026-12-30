@@ -1,0 +1,8 @@
+skill名称：roadbook
+创作者名称：沙拉米拉
+作品描述：核验自驾攻略，手机一键唤起高德导航
+
+作品图：
+1. roadbook-1.png｜把攻略，变成能带出门的路书
+2. roadbook-2.png｜每一项，都留下核验依据
+3. roadbook-3.png｜D6 · 大同环线

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --pine:#173f35; --paper:#f4f5ef; --mint:#b7dccb; --ink:#14231e; --amber:#d6a64f; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; width:1080px; height:1440px; overflow:hidden;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; }
+  .card { display:none; position:relative; width:1080px; height:1440px; padding:66px 72px; overflow:hidden; }
+  .card.active { display:block; }
+  .wordmark { display:flex; align-items:center; gap:14px; font-size:26px; font-weight:650; letter-spacing:.02em; }
+  .wordmark::before { content:""; width:18px; height:18px; border:5px solid currentColor; border-radius:50%; }
+  h1 { margin:48px 0 24px; font-size:78px; line-height:1.15; letter-spacing:-.055em; font-weight:750; }
+  .subtitle { margin:0; font-size:30px; line-height:1.55; font-weight:400; }
+  .paper { background:var(--paper); color:var(--pine); }
+  .pine { background:var(--pine); color:var(--paper); }
+  .mint { background:var(--mint); color:var(--pine); }
+  .desktop-shot { margin-top:48px; width:936px; height:585px; overflow:hidden;
+    border:2px solid var(--pine); border-radius:10px; box-shadow:16px 16px 0 var(--mint); background:white; }
+  .desktop-shot img { width:100%; height:100%; object-fit:cover; display:block; }
+  .promises { display:flex; margin-top:52px; padding-top:28px; border-top:2px solid var(--pine); }
+  .promise { flex:1; display:flex; align-items:center; gap:14px; font-size:27px; font-weight:600; }
+  .promise i { width:12px; height:12px; background:var(--pine); border-radius:50%; }
+  .footnote { position:absolute; left:72px; bottom:40px; font-size:21px; opacity:.72; }
+  .evidence-title { font-size:70px; margin-top:44px; }
+  .evidence-layout { display:grid; grid-template-columns:1fr 400px; gap:42px; margin-top:46px; }
+  .evidence-list { border-top:1px solid #7fa292; }
+  .evidence-item { padding:27px 0 25px; border-bottom:1px solid #7fa292; }
+  .evidence-item h2 { margin:0 0 12px; font-size:29px; line-height:1.25; font-weight:650; }
+  .evidence-item p { margin:0; color:var(--mint); font-size:24px; line-height:1.55; }
+  .evidence-shot { height:780px; overflow:hidden; border:1px solid var(--mint);
+    box-shadow:-14px 14px 0 #2b5d4e; background:var(--paper); }
+  .evidence-shot img { width:100%; height:100%; object-fit:cover; display:block; }
+  .evidence-note { margin:36px 0 0; max-width:530px; color:var(--mint); font-size:24px; line-height:1.65; }
+  .evidence-note strong { color:var(--amber); font-weight:650; }
+  .phone { position:absolute; right:72px; top:420px; width:430px; height:774px; overflow:hidden;
+    border:12px solid var(--pine); border-radius:42px; background:white; box-shadow:16px 16px 0 #82bda5; }
+  .phone img { display:block; width:100%; height:100%; object-fit:cover; }
+  .route-demo { position:absolute; left:72px; top:480px; width:490px; }
+  .route-demo .label { font-size:24px; font-weight:650; }
+  .route-demo h2 { margin:20px 0 28px; max-width:450px; font-size:36px; line-height:1.35; letter-spacing:-.025em; }
+  .stations { position:relative; margin-left:10px; padding-left:44px; }
+  .stations::before { content:""; position:absolute; left:12px; top:20px; bottom:20px; width:4px; background:var(--pine); }
+  .station { position:relative; margin:25px 0; font-size:31px; font-weight:600; }
+  .station::before { content:""; position:absolute; left:-44px; top:4px; width:20px; height:20px;
+    border:4px solid var(--pine); border-radius:50%; background:var(--mint); }
+  .route-note { margin-top:38px; max-width:440px; font-size:26px; line-height:1.6; }
+  .key-note { position:absolute; right:72px; bottom:48px; width:430px; text-align:center; font-size:21px; line-height:1.5; opacity:.78; }
+</style>
+</head>
+<body>
+<section id="card1" class="card paper">
+  <div class="wordmark">Roadbook 路书</div>
+  <h1>把攻略，变成<br>能带出门的路书</h1>
+  <p class="subtitle">核验自驾攻略，手机一键唤起高德导航</p>
+  <div class="desktop-shot"><img src="../roadbook/docs/screenshot-desktop.png" alt="Roadbook 桌面路书"></div>
+  <div class="promises">
+    <div class="promise"><i></i>路线有出处</div>
+    <div class="promise"><i></i>风险有提醒</div>
+    <div class="promise"><i></i>手机能导航</div>
+  </div>
+  <div class="footnote">开源 Skill · 完整取数需配置高德 Web 服务 Key</div>
+</section>
+
+<section id="card2" class="card pine">
+  <div class="wordmark">Roadbook 路书</div>
+  <h1 class="evidence-title">里程、地点、规则，<br>逐项查清楚</h1>
+  <p class="subtitle">不是只把攻略排版好看</p>
+  <div class="evidence-layout">
+    <div>
+      <div class="evidence-list">
+        <div class="evidence-item">
+          <h2>里程与驾驶时间</h2>
+          <p>来自高德数据与脚本计算，不让模型凭感觉填数。</p>
+        </div>
+        <div class="evidence-item">
+          <h2>坐标与道路</h2>
+          <p>地图呈现真实路线，核验过的坐标才进入一键导航。</p>
+        </div>
+        <div class="evidence-item">
+          <h2>预约与封路</h2>
+          <p>保留信息来源和核验状态，过期或未确认的地方明说。</p>
+        </div>
+      </div>
+      <p class="evidence-note"><strong>没核实的就标明。</strong><br>不把猜测包装成可以直接照着开的路线。</p>
+    </div>
+    <div class="evidence-shot"><img src="evidence-source.png" alt="路书中的核验卡片"></div>
+  </div>
+  <div class="footnote">从一句旅行想法，或一份现成攻略开始</div>
+</section>
+
+<section id="card3" class="card mint">
+  <div class="wordmark">Roadbook 路书</div>
+  <h1>今天怎么开，<br>点一下就出发</h1>
+  <p class="subtitle">当天行程一次带进高德，不用逐站手输</p>
+  <div class="route-demo">
+    <div class="label">真机已确认 · D6 环线</div>
+    <h2>大同出发，再回到大同</h2>
+    <div class="stations">
+      <div class="station">大同</div>
+      <div class="station">云冈石窟</div>
+      <div class="station">悬空寺</div>
+      <div class="station">大同</div>
+    </div>
+    <p class="route-note">手机上逐日展开，地图跟着当天路线走。终点核验后，点一下就能唤起高德。</p>
+  </div>
+  <div class="phone"><img src="mobile-source.png" alt="手机上的 Roadbook 路书与高德导航按钮"></div>
+  <div class="key-note">真实手机页面<br>高德一键导航</div>
+</section>
+<script>
+  const id = 'card' + (new URLSearchParams(location.search).get('card') || '1');
+  document.getElementById(id).classList.add('active');
+</script>
+</body>
+</html>
